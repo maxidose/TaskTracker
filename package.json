@@ -1,0 +1,20 @@
+{
+  "name": "tasktracker-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:web": "npm run dev -w tasktracker-web",
+    "dev:api": "npm run dev -w tasktracker-api",
+    "dev": "concurrently \"npm run dev:api\" \"npm run dev:web\"",
+    "build:web": "npm run build -w tasktracker-web",
+    "start:api": "npm run start -w tasktracker-api",
+    "lint": "npm run lint -ws --if-present"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.1"
+  }
+}
